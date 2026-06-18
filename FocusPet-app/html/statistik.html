@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPet - Statistik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20260614_10">
+</head>
+
+<body class="page-statistik">
+    <div class="screen">
+        <button class="btn-kembali" type="button" onclick="location.href='main.html?v=3'">← Kembali</button>
+        <!-- top summary removed -->
+
+        <section class="accordion-group">
+            <a href="statistik-aktivitas.html" class="section-card section-link">
+                <div class="section-header">
+                    <div style="display:flex;align-items:center;gap:10px"><span
+                            class="section-icon">📊</span><span>AKTIVITAS MINGGU INI</span></div>
+                    <span class="section-expand">›</span>
+                </div>
+
+            </a>
+
+            <a href="statistik-rapor.html" class="section-card section-link">
+                <div class="section-header">
+                    <div style="display:flex;align-items:center;gap:10px"><span
+                            class="section-icon">📒</span><span>RAPOR HEWAN PELIHARAAN</span></div>
+                    <span class="section-expand">›</span>
+                </div>
+
+            </a>
+        </section>
+
+        <section class="favorite-card">
+            <div class="favorite-header">TOPIK TERFAVORIT</div>
+            <div class="favorite-body" id="favoriteTopicsList">
+                <!-- favorite topics will be rendered here by js/statistik.js -->
+            </div>
+        </section>
+
+        <section class="history-card">
+            <div class="history-header-group">
+                <div class="history-header">RIWAYAT SESI</div>
+                <button type="button" id="clearSessionsBtn" class="history-clear-button">Hapus Semua</button>
+            </div>
+
+            <div id="sessionList" class="session-list">
+                <!-- sessions will be rendered here by js/statistik.js -->
+            </div>
+        </section>
+        <script src="../js/statistik.js"></script>
+    </div>
+</body>
+
+</html>

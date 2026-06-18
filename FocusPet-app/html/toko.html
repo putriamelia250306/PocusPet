@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPet - Toko Virtual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20260614_10">
+</head>
+<body class="page-toko">
+    <div class="screen">
+        <!-- Header Stats (sama seperti belajar.html) -->
+        <div class="header-stats">
+            <div class="stat-item">
+                <span class="stat-icon">🔥</span>
+                <span class="stat-value" id="streakCount">0 Hari</span>
+            </div>
+            <div class="stat-item stat-coin">
+                <span class="stat-icon">💰</span>
+                <span class="stat-value" id="coinCount">0</span>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <button class="btn-kembali" onclick="goBack()">← Kembali</button>
+
+        <!-- Store Title Card -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-icon">🛍️</span>
+                <span class="section-title">Toko Virtual</span>
+            </div>
+            <p class="section-subtitle">Beli aksesoris untuk pet kamu!</p>
+        </div>
+
+        <!-- Store Grid -->
+        <div class="store-grid">
+            <div class="store-card" data-key="topiSulap" data-cost="50">
+                <div class="store-icon">🎩</div>
+                <div class="store-name">Topi Sulap</div>
+                <div class="store-desc">Terlihat Profesional</div>
+                <div class="store-price">50</div>
+                <button class="store-buy" onclick="buyItem('topiSulap')">Beli</button>
+            </div>
+            <div class="store-card" data-key="mahkota" data-cost="80">
+                <div class="store-icon">👑</div>
+                <div class="store-name">Mahkota</div>
+                <div class="store-desc">Kamu Raja Belajar</div>
+                <div class="store-price">80</div>
+                <button class="store-buy" onclick="buyItem('mahkota')">Beli</button>
+            </div>
+            <div class="store-card" data-key="kacamata" data-cost="40">
+                <div class="store-icon">👓</div>
+                <div class="store-name">Kacamata</div>
+                <div class="store-desc">Tampak Pintar</div>
+                <div class="store-price">40</div>
+                <button class="store-buy" onclick="buyItem('kacamata')">Beli</button>
+            </div>
+            <div class="store-card" data-key="paketXP" data-cost="25">
+                <div class="store-icon">🧪</div>
+                <div class="store-name">Paket 10 XP</div>
+                <div class="store-desc">Tambah 10 XP untuk pet kamu</div>
+                <div class="store-price">25</div>
+                <button class="store-buy" onclick="buyItem('paketXP')">Beli</button>
+            </div>
+            <div class="store-card" data-key="dasiKupu" data-cost="30">
+                <div class="store-icon">🎀</div>
+                <div class="store-name">Dasi Kupu-Kupu</div>
+                <div class="store-desc">Tampil lebih elegan</div>
+                <div class="store-price">30</div>
+                <button class="store-buy" onclick="buyItem('dasiKupu')">Beli</button>
+            </div>
+            <div class="store-card" data-key="syalRajut" data-cost="45">
+                <div class="store-icon">🧣</div>
+                <div class="store-name">Syal Rajut</div>
+                <div class="store-desc">Hangat dan modis</div>
+                <div class="store-price">45</div>
+                <button class="store-buy" onclick="buyItem('syalRajut')">Beli</button>
+            </div>
+            <div class="store-card" data-key="headphoneGaming" data-cost="75">
+                <div class="store-icon">🎧</div>
+                <div class="store-name">Headphone Gaming</div>
+                <div class="store-desc">Fokus mendengarkan musik</div>
+                <div class="store-price">75</div>
+                <button class="store-buy" onclick="buyItem('headphoneGaming')">Beli</button>
+            </div>
+            <div class="store-card" data-key="topiKoboi" data-cost="90">
+                <div class="store-icon">🤠</div>
+                <div class="store-name">Topi Koboi</div>
+                <div class="store-desc">Pet petualang tangguh</div>
+                <div class="store-price">90</div>
+                <button class="store-buy" onclick="buyItem('topiKoboi')">Beli</button>
+            </div>
+            <div class="store-card" data-key="jubahPahlawan" data-cost="120">
+                <div class="store-icon">🦸</div>
+                <div class="store-name">Jubah Pahlawan</div>
+                <div class="store-desc">Penyelamat hari belajarmu</div>
+                <div class="store-price">120</div>
+                <button class="store-buy" onclick="buyItem('jubahPahlawan')">Beli</button>
+            </div>
+            <div class="store-card" data-key="kalungEmas" data-cost="150">
+                 <div class="store-icon">💎</div>
+                 <div class="store-name">Kalung Emas</div>
+                 <div class="store-desc">Gaya mewah sultan</div>
+                 <div class="store-price">150</div>
+                 <button class="store-buy" onclick="buyItem('kalungEmas')">Beli</button>
+            </div>
+            <div class="store-card" data-key="kacamataHitam" data-cost="60">
+                 <div class="store-icon">🕶️</div>
+                 <div class="store-name">Kacamata Hitam</div>
+                 <div class="store-desc">Gaya keren anti silau</div>
+                 <div class="store-price">60</div>
+                 <button class="store-buy" onclick="buyItem('kacamataHitam')">Beli</button>
+            </div>
+            <div class="store-card" data-key="kacamataBuku" data-cost="55">
+                <div class="store-icon">🤓</div>
+                <div class="store-name">Kacamata Kutu Buku</div>
+                <div class="store-desc">Terlihat sangat intelijen</div>
+                <div class="store-price">55</div>
+                <button class="store-buy" onclick="buyItem('kacamataBuku')">Beli</button>
+            </div>
+            <div class="store-card" data-key="tiaraUnicorn" data-cost="110">
+                <div class="store-icon">👸</div>
+                <div class="store-name">Tiara Unicorn</div>
+                <div class="store-desc">Keajaiban dan semangat</div>
+                <div class="store-price">110</div>
+                <button class="store-buy" onclick="buyItem('tiaraUnicorn')">Beli</button>
+            </div>
+            <div class="store-card" data-key="jubahBintangBiru" data-cost="130">
+                <div class="store-icon">🧙</div>
+                <div class="store-name">Jubah Bintang Biru</div>
+                <div class="store-desc">Penyihir pengetahuan</div>
+                <div class="store-price">130</div>
+                <button class="store-buy" onclick="buyItem('jubahBintangBiru')">Beli</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../js/toko.js"></script>
+</body>
+</html>

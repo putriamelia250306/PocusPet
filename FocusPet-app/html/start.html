@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-start">
+    <div class="screen" id="startScreen">
+        <div class="card">
+            <div class="card-content">
+                <img src="../assets/logo.jpeg" alt="Logo FocusPet" class="start-logo">
+               
+            </div>
+        </div>
+    </div>
+    <script>
+        function syncPetStreakStatus() {
+            const today = new Date().toDateString();
+            const userData = JSON.parse(localStorage.getItem('focuspet_user_data') || '{}');
+            const lastCheckIn = userData.lastCheckIn;
+            let isPetSad = false;
+
+            if (lastCheckIn) {
+                const last = new Date(lastCheckIn);
+                const diffDays = Math.floor((new Date(today) - last) / (1000 * 60 * 60 * 24));
+                isPetSad = diffDays >= 3;
+            }
+
+            const syncedUserData = {
+                coins: 0,
+                streak: 0,
+                xp: 0,
+                max_xp: 100,
+                level: 1,
+                name: 'Dogy',
+                petMood: 'Bahagia',
+                ...userData,
+                isPetSad: isPetSad,
+                lastCheckIn: today
+            };
+
+            localStorage.setItem('focuspet_user_data', JSON.stringify(syncedUserData));
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const START_TO_STREAK_DELAY_MS = 3000;
+            const PAGE_FADE_DURATION_MS = 600;
+
+            syncPetStreakStatus();
+
+            setTimeout(function() {
+                document.body.classList.add('fade-out');
+                setTimeout(function() {
+                    window.location.href = 'main.html';
+                }, PAGE_FADE_DURATION_MS);
+            }, START_TO_STREAK_DELAY_MS);
+        });
+    </script>
+</body>
+</html>

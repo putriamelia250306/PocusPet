@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapor Hewan Peliharaan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20260614_10">
+    <style>
+        .page-statistik-detail {
+            background: linear-gradient(135deg, #f9a86f 0%, #ffb88a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 16px;
+            padding-top: 20px;
+        }
+
+        .page-statistik-detail .screen {
+            width: 100%;
+            max-width: 420px;
+            background: #fff6f2;
+            border-radius: 40px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 20px 50px rgba(255, 145, 90, 0.14);
+        }
+
+        .rapor-header-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 20px;
+            border-radius: 20px;
+            box-shadow: 0 12px 28px rgba(255, 157, 62, 0.2), 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .rapor-stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #ff6b5b;
+            font-size: 14px;
+        }
+
+        .rapor-back-btn {
+            background: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #ff6b5b;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(255, 107, 91, 0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .rapor-back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 91, 0.25);
+        }
+
+        .rapor-detail-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        .rapor-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #2e2e2e;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .rapor-subtitle {
+            font-size: 13px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .rapor-stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .rapor-stat-badge {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dd 100%);
+            border-radius: 16px;
+            padding: 16px 12px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(255, 107, 91, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rapor-badge-icon {
+            font-size: 28px;
+        }
+
+        .rapor-badge-label {
+            font-size: 11px;
+            color: #999;
+            font-weight: 600;
+        }
+
+        .rapor-badge-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ff6b5b;
+        }
+
+        .rapor-progress-section {
+            background: linear-gradient(135deg, #fff9f7 0%, #fff2ed 100%);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .rapor-progress-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ff6b5b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rapor-progress-bar {
+            width: 100%;
+            height: 18px;
+            background: rgba(255, 107, 91, 0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .rapor-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9166 0%, #ff7a47 100%);
+            border-radius: 12px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+        }
+
+        .rapor-progress-text {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .rapor-progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+        }
+
+        .rapor-energy-section {
+            background: linear-gradient(135deg, #ffeae4 0%, #ffe0d7 100%);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .rapor-energy-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ff7a47;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rapor-energy-bar {
+            width: 100%;
+            height: 22px;
+            background: rgba(255, 140, 84, 0.2);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .rapor-energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f9a86f 0%, #ffb88a 100%);
+            border-radius: 14px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+        }
+
+        .rapor-energy-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .rapor-level-up-alert {
+            background: linear-gradient(135deg, #ffeb99 0%, #ffd700 100%);
+            border-radius: 16px;
+            padding: 14px 16px;
+            text-align: center;
+            font-weight: 700;
+            color: #8b6914;
+            box-shadow: 0 8px 16px rgba(255, 215, 0, 0.25);
+            display: none;
+            animation: bounce 0.5s ease;
+        }
+
+        .rapor-level-up-alert.show {
+            display: block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @media (max-width: 480px) {
+            .page-statistik-detail .screen {
+                padding: 16px;
+            }
+
+            .rapor-stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rapor-title {
+                font-size: 16px;
+            }
+        }
+
+        .rapor-header-stats,
+        .rapor-detail-card,
+        .rapor-stat-badge,
+        .rapor-energy-section,
+        .rapor-progress-section {
+            background: #fffdfb;
+            box-shadow: 0 18px 42px rgba(255, 146, 88, 0.14), 0 4px 10px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 107, 91, 0.06);
+        }
+
+        .rapor-title,
+        .rapor-subtitle,
+        .rapor-stat-item,
+        .rapor-badge-icon,
+        .rapor-badge-label,
+        .rapor-badge-value,
+        .rapor-energy-title,
+        .rapor-progress-title,
+        .rapor-progress-info {
+            color: #ff6b5b;
+        }
+
+        .rapor-energy-bar,
+        .rapor-progress-bar {
+            background: rgba(255, 107, 91, 0.12);
+        }
+
+        .rapor-back-btn {
+            align-self: flex-start;
+            margin: 0 0 16px 0;
+        }
+
+        .page-statistik-detail .screen {
+            align-items: stretch;
+            justify-content: flex-start;
+        }
+
+        .rapor-badge-icon {
+            width: 34px;
+            height: 34px;
+            font-size: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(255, 107, 91, 0.10);
+        }
+
+        .rapor-badge-icon::before {
+            color: #ff6b5b;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .rapor-stat-grid .rapor-stat-badge:nth-child(1) .rapor-badge-icon::before {
+            content: "\2197";
+            font-weight: 800;
+        }
+
+        .rapor-stat-grid .rapor-stat-badge:nth-child(2) .rapor-badge-icon::before {
+            content: "\2665";
+        }
+
+        .rapor-detail-card > .rapor-stat-badge .rapor-badge-icon::before {
+            content: "\25CF";
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body class="page-statistik-detail">
+    <div class="screen">
+        <!-- Header Stats -->
+        <div class="rapor-header-stats">
+            <div class="rapor-stat-item">
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-fire" viewBox="0 0 16 16">
+  <path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16m0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15"/>
+</svg></span>
+                <span id="streakCount">0 Hari</span>
+            </div>
+            <div class="rapor-stat-item">
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-coin" viewBox="0 0 16 16">
+  <path d="M5.5 9.511c.076.954.83 1.697 2.182 1.785V12h.6v-.709c1.4-.098 2.218-.846 2.218-1.932 0-.987-.626-1.496-1.745-1.76l-.473-.112V5.57c.6.068.982.396 1.074.85h1.052c-.076-.919-.864-1.638-2.126-1.716V4h-.6v.719c-1.195.117-2.01.836-2.01 1.853 0 .9.606 1.472 1.613 1.707l.397.098v2.034c-.615-.093-1.022-.43-1.114-.9zm2.177-2.166c-.59-.137-.91-.416-.91-.836 0-.47.345-.822.915-.925v1.76h-.005zm.692 1.193c.717.166 1.048.435 1.048.91 0 .542-.412.914-1.135.982V8.518z"/>
+  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M8 13.5a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11m0 .5A6 6 0 1 0 8 2a6 6 0 0 0 0 12"/>
+</svg></span>
+                <span id="coinCount">0</span>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <button class="rapor-back-btn" onclick="location.href='statistik.html?v=3'">← Kembali</button>
+
+        <!-- Level Up Alert -->
+        <div class="rapor-level-up-alert" id="levelUpAlert">
+            🎉 Pet kamu LEVEL UP menjadi Level <span id="newLevel">2</span>!
+        </div>
+
+        <!-- Main Card -->
+        <div class="rapor-detail-card">
+            <div class="rapor-title">📋 Rapor Hewan Peliharaan</div>
+            <div class="rapor-subtitle">Status kesehatan dan progress pet kamu</div>
+
+            <!-- Level & Health Stats -->
+            <div class="rapor-stat-grid">
+                <div class="rapor-stat-badge">
+                    <div class="rapor-badge-icon">📈</div>
+                    <div class="rapor-badge-label">LEVEL</div>
+                    <div class="rapor-badge-value" id="reportLevel">1</div>
+                </div>
+                <div class="rapor-stat-badge">
+                    <div class="rapor-badge-icon">❤️</div>
+                    <div class="rapor-badge-label">KESEHATAN</div>
+                    <div class="rapor-badge-value" id="reportHealth">Baik</div>
+                </div>
+            </div>
+
+            <!-- Streak Info -->
+            <div class="rapor-stat-badge" style="grid-column: 1 / -1;">
+                <div class="rapor-badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-fire" viewBox="0 0 16 16">
+  <path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16m0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15"/>
+</svg></div>
+                <div class="rapor-badge-label">STREAK BELAJAR</div>
+                <div class="rapor-badge-value" id="reportStreak">0 Hari</div>
+            </div>
+
+            <!-- Energy Bar -->
+            <div class="rapor-energy-section">
+                <div class="rapor-energy-title">⚡ Energi Pet</div>
+                <div class="rapor-energy-bar">
+                    <div class="rapor-energy-fill" id="reportEnergyFill" style="width: 0%;">
+                        <span class="rapor-energy-text" id="reportEnergyText">0%</span>
+                    </div>
+                </div>
+                <div class="rapor-progress-info">
+                    <span>Energi saat ini</span>
+                    <span id="reportEnergyValue">0%</span>
+                </div>
+            </div>
+
+            <!-- XP Progress Bar -->
+            <div class="rapor-progress-section">
+                <div class="rapor-progress-title">✨ Progress XP</div>
+                <div class="rapor-progress-bar">
+                    <div class="rapor-progress-fill" id="reportXPFill" style="width: 0%;">
+                        <span class="rapor-progress-text" id="reportXPText">0%</span>
+                    </div>
+                </div>
+                <div class="rapor-progress-info">
+                    <span id="reportXPValue">0 / 100 XP</span>
+                    <span id="reportXPPercent">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Logika Rapor dengan Auto Level Up
+         * - Membaca data XP dari localStorage
+         * - Jika XP >= max_xp, otomatis naik level
+         * - Reset XP dan tampilkan animasi level up
+         */
+        function renderRaporData() {
+            const userData = JSON.parse(localStorage.getItem('focuspet_user_data') || '{}');
+            const streakEl = document.getElementById('streakCount');
+            const levelEl = document.getElementById('reportLevel');
+            const energyEl = document.getElementById('reportEnergyValue');
+            const energyFillEl = document.getElementById('reportEnergyFill');
+            const energyTextEl = document.getElementById('reportEnergyText');
+            const healthEl = document.getElementById('reportHealth');
+            const streakReportEl = document.getElementById('reportStreak');
+            const xpValueEl = document.getElementById('reportXPValue');
+            const xpPercentEl = document.getElementById('reportXPPercent');
+            const xpFillEl = document.getElementById('reportXPFill');
+            const xpTextEl = document.getElementById('reportXPText');
+            const coinEl = document.getElementById('coinCount');
+            const levelUpAlertEl = document.getElementById('levelUpAlert');
+            const newLevelEl = document.getElementById('newLevel');
+
+            // Initialize user data jika belum ada
+            if (!userData.level) userData.level = 1;
+            if (!userData.xp) userData.xp = 0;
+            if (!userData.max_xp) userData.max_xp = 100;
+            if (!userData.streak) userData.streak = 0;
+            if (!userData.coins) userData.coins = 0;
+
+            // AUTO LEVEL UP LOGIC
+            let hasLeveledUp = false;
+            while (userData.xp >= userData.max_xp) {
+                userData.xp -= userData.max_xp;
+                userData.level += 1;
+                userData.max_xp = Math.round(userData.max_xp * 1.1);
+                hasLeveledUp = true;
+            }
+
+            // Jika ada level up, simpan data dan tampilkan alert
+            if (hasLeveledUp) {
+                localStorage.setItem('focuspet_user_data', JSON.stringify(userData));
+                newLevelEl.textContent = userData.level;
+                levelUpAlertEl.classList.add('show');
+                setTimeout(() => {
+                    levelUpAlertEl.classList.remove('show');
+                }, 3000);
+            }
+
+            // Hitung persentase energi dan XP
+            const energyPercent = Math.min(100, Math.max(20, Math.round((userData.xp / userData.max_xp) * 100)));
+            const xpPercent = Math.round((userData.xp / userData.max_xp) * 100);
+
+            // Update UI Elements
+            if (streakEl) streakEl.textContent = (userData.streak || 0) + ' Hari';
+            if (levelEl) levelEl.textContent = userData.level;
+            if (energyEl) energyEl.textContent = energyPercent + '%';
+            if (energyFillEl) {
+                energyFillEl.style.width = energyPercent + '%';
+            }
+            if (energyTextEl && energyPercent > 25) {
+                energyTextEl.textContent = energyPercent + '%';
+            }
+            if (healthEl) healthEl.textContent = userData.petMood || 'Baik';
+            if (streakReportEl) streakReportEl.textContent = (userData.streak || 0) + ' Hari';
+            if (xpValueEl) xpValueEl.textContent = userData.xp + ' / ' + userData.max_xp + ' XP';
+            if (xpPercentEl) xpPercentEl.textContent = xpPercent + '%';
+            if (xpFillEl) {
+                xpFillEl.style.width = xpPercent + '%';
+            }
+            if (xpTextEl && xpPercent > 25) {
+                xpTextEl.textContent = xpPercent + '%';
+            }
+            if (coinEl) coinEl.textContent = userData.coins || 0;
+        }
+
+        // Render saat halaman load
+        document.addEventListener('DOMContentLoaded', renderRaporData);
+
+        // Refresh data setiap 2 detik untuk real-time update jika ada perubahan
+        setInterval(renderRaporData, 2000);
+    </script>
+</body>
+</html>

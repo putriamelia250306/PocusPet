@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPet - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="page-login">
+    <div class="container">
+        <div class="logo-section">
+            <img src="../assets/logo.jpeg" alt="Logo FocusPet" class="logo-image">
+        </div>
+
+        <h1 class="title">Masuk</h1>
+        <p class="subtitle">Selamat datang kembali ke FocusPet</p>
+
+        <form onsubmit="return handleLogin(event)">
+            <div class="form-group">
+                <label class="form-label" for="email">Email Gmail</label>
+                <input type="email" id="email" class="form-input" placeholder="Masukkan email Gmail"
+                    pattern="[a-z0-9._%+-]+@gmail\.com" title="Gunakan alamat email Gmail" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <div class="password-field toggle-password-container">
+                    <input type="password" id="password" class="form-input password-input"
+                        placeholder="Masukkan password" required>
+                    <span class="toggle-password" onclick="togglePasswordVisibility('password', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="#f48c06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="eye-icon">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" class="checkbox">
+                    <label for="remember">Ingat saya</label>
+                </div>
+                <a href="lupa-password.html" class="forgot-password">Lupa password?</a>
+            </div>
+
+            <button type="submit" class="login-button">Masuk</button>
+        </form>
+
+        <div class="signup-section">
+            Belum punya akun? <a href="register.html" class="signup-link">Daftar sekarang</a>
+        </div>
+    </div>
+
+    <script>
+        // --- FITUR SHOW/HIDE PASSWORD ---
+        function togglePasswordVisibility(inputId, iconElement) {
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+                input.type = "text";
+                // Ganti menjadi ikon mata dicoret
+                iconElement.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f48c06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+            } else {
+                input.type = "password";
+                // Ganti kembali ke ikon mata normal
+                iconElement.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f48c06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+            }
+        }
+
+        // --- FITUR LOGIN (Asli milikmu) ---
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!email.toLowerCase().endsWith('@gmail.com')) {
+                alert('Hanya alamat email Gmail yang diizinkan untuk login.');
+                return false;
+            }
+
+            fetch('http://localhost/focuspet-api/login.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email: email, password: password })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        localStorage.setItem('user_id', data.user_id);
+                        alert('Login berhasil! Selamat datang kembali.');
+                        window.location.href = 'start.html';
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Gagal terhubung ke server backend. Pastikan PHP Server sudah jalan!');
+                });
+
+            return false;
+        }
+    </script>
+</body>
+
+</html>
